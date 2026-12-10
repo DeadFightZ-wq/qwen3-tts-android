@@ -16,6 +16,7 @@ val qwenOpencl = providers.gradleProperty("qwen.opencl")
 val qwenOpenclSdkDir = providers.gradleProperty("qwen.opencl.sdkDir")
     .orElse(layout.projectDirectory.dir("../build/opencl-sdk").asFile.absolutePath)
 val generatedOpenmpJniLibs = layout.buildDirectory.dir("generated/openmpJniLibs")
+val qwenNdkVersion = "27.2.12479018"
 
 val copyOpenmpLibs by tasks.registering {
     val sdkDir = providers.environmentVariable("ANDROID_HOME")
@@ -26,7 +27,7 @@ val copyOpenmpLibs by tasks.registering {
     doLast {
         delete(generatedOpenmpJniLibs)
         if (qwenOpenmp.get()) {
-            val libomp = fileTree("${sdkDir.get()}/ndk") {
+            val libomp = fileTree("${sdkDir.get()}/ndk/$qwenNdkVersion") {
                 include("**/toolchains/llvm/prebuilt/*/lib/clang/*/lib/linux/aarch64/libomp.so")
             }.singleFile
             copy {
@@ -40,6 +41,7 @@ val copyOpenmpLibs by tasks.registering {
 android {
     namespace = "com.qwen.tts.android"
     compileSdk = 36
+    ndkVersion = qwenNdkVersion
 
     defaultConfig {
         applicationId = "com.qwen.tts.android"
