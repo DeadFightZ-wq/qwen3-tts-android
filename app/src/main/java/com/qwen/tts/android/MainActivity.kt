@@ -150,10 +150,11 @@ private val languageOptions = listOf(
 )
 
 private val backendOptions = listOf(
+    BackendOption("auto", "Automatic GPU / CPU", QwenEngine.BACKEND_AUTO),
     BackendOption("cpu", "CPU", QwenEngine.BACKEND_CPU),
 )
 
-private val defaultBackendOption = backendOptions.first { it.id == "cpu" }
+private val defaultBackendOption = backendOptions.first { it.id == "auto" }
 
 private object QwenModel {
     private const val repo = "Serveurperso/Qwen3-TTS-GGUF"
@@ -1679,8 +1680,13 @@ private fun RuntimePanel(
                 Text("Performance", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             }
             Text(
-                "CPU backend",
+                "Automatic backend: GPU when available, CPU fallback otherwise",
                 style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                "Active: ${state.activeBackendName ?: if (state.loaded) "Unknown" else "Not loaded"}",
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
