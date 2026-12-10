@@ -20,6 +20,8 @@ val qwenOpenclSdkDir = providers.gradleProperty("qwen.opencl.sdkDir")
     .orElse(layout.projectDirectory.dir("../build/opencl-sdk").asFile.absolutePath)
 val qwenVulkanSpirvHeadersDir = providers.gradleProperty("qwen.vulkan.spirvHeadersDir")
     .orElse("")
+val qwenApplicationIdSuffix = providers.gradleProperty("qwen.applicationIdSuffix")
+    .orElse("")
 val generatedOpenmpJniLibs = layout.buildDirectory.dir("generated/openmpJniLibs")
 val qwenNdkVersion = "27.2.12479018"
 
@@ -49,7 +51,7 @@ android {
     ndkVersion = qwenNdkVersion
 
     defaultConfig {
-        applicationId = "com.qwen.tts.android"
+        applicationId = "com.qwen.tts.android${qwenApplicationIdSuffix.get()}"
         minSdk = 31
         targetSdk = 36
         versionCode = 1
