@@ -60,7 +60,7 @@ jobs:
       - name: Build Release APK with OpenMP and KleidiAI
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon clean :app:assembleRelease -Pqwen.openmp=true -Pqwen.kleidia=true
+          ./gradlew --no-daemon clean :app:assembleRelease -Pqwen.openmp=true -Pqwen.kleidia=true -Pqwen.applicationIdSuffix=".kleidia"
 
       - name: Prepare APK artifact
         run: |
