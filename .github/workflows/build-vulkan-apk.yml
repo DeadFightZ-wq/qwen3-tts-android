@@ -79,7 +79,8 @@ jobs:
             -Pqwen.openmp=true \
             -Pqwen.kleidia=true \
             -Pqwen.vulkan=true \
-            -Pqwen.vulkan.spirvHeadersDir="$SPIRV_HEADERS_CMAKE_DIR"
+            -Pqwen.vulkan.spirvHeadersDir="$SPIRV_HEADERS_CMAKE_DIR" \
+            -Pqwen.applicationIdSuffix=".vulkan"
 
       - name: Verify native backend flags
         shell: bash
