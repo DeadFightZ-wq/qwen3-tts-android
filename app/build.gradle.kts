@@ -7,6 +7,9 @@ plugins {
 val qwenOpenmp = providers.gradleProperty("qwen.openmp")
     .map { it.equals("true", ignoreCase = true) }
     .orElse(false)
+val qwenKleidia = providers.gradleProperty("qwen.kleidia")
+    .map { it.equals("true", ignoreCase = true) }
+    .orElse(false)
 val qwenVulkan = providers.gradleProperty("qwen.vulkan")
     .map { it.equals("true", ignoreCase = true) }
     .orElse(false)
@@ -15,6 +18,8 @@ val qwenOpencl = providers.gradleProperty("qwen.opencl")
     .orElse(false)
 val qwenOpenclSdkDir = providers.gradleProperty("qwen.opencl.sdkDir")
     .orElse(layout.projectDirectory.dir("../build/opencl-sdk").asFile.absolutePath)
+val qwenApplicationIdSuffix = providers.gradleProperty("qwen.applicationIdSuffix")
+    .orElse("")
 val generatedOpenmpJniLibs = layout.buildDirectory.dir("generated/openmpJniLibs")
 val qwenNdkVersion = "27.2.12479018"
 
@@ -44,7 +49,7 @@ android {
     ndkVersion = qwenNdkVersion
 
     defaultConfig {
-        applicationId = "com.qwen.tts.android"
+        applicationId = "com.qwen.tts.android${qwenApplicationIdSuffix.get()}"
         minSdk = 31
         targetSdk = 36
         versionCode = 1
@@ -88,6 +93,7 @@ android {
                 arguments += listOf(
                     "-DANDROID_STL=c++_shared",
                     "-DQWEN3_ANDROID_OPENMP=${if (qwenOpenmp.get()) "ON" else "OFF"}",
+                    "-DQWEN3_ANDROID_KLEIDIAI=${if (qwenKleidia.get()) "ON" else "OFF"}",
                     "-DQWEN3_ANDROID_VULKAN=${if (qwenVulkan.get()) "ON" else "OFF"}",
                     "-DQWEN3_ANDROID_OPENCL=${if (qwenOpencl.get()) "ON" else "OFF"}",
                     "-DOpenCL_INCLUDE_DIR=${qwenOpenclSdkDir.get()}/OpenCL-Headers",
