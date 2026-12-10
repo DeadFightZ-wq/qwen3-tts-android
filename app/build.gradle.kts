@@ -7,6 +7,9 @@ plugins {
 val qwenOpenmp = providers.gradleProperty("qwen.openmp")
     .map { it.equals("true", ignoreCase = true) }
     .orElse(false)
+val qwenKleidia = providers.gradleProperty("qwen.kleidia")
+    .map { it.equals("true", ignoreCase = true) }
+    .orElse(false)
 val qwenVulkan = providers.gradleProperty("qwen.vulkan")
     .map { it.equals("true", ignoreCase = true) }
     .orElse(false)
@@ -88,6 +91,7 @@ android {
                 arguments += listOf(
                     "-DANDROID_STL=c++_shared",
                     "-DQWEN3_ANDROID_OPENMP=${if (qwenOpenmp.get()) "ON" else "OFF"}",
+                    "-DQWEN3_ANDROID_KLEIDIAI=${if (qwenKleidia.get()) "ON" else "OFF"}",
                     "-DQWEN3_ANDROID_VULKAN=${if (qwenVulkan.get()) "ON" else "OFF"}",
                     "-DQWEN3_ANDROID_OPENCL=${if (qwenOpencl.get()) "ON" else "OFF"}",
                     "-DOpenCL_INCLUDE_DIR=${qwenOpenclSdkDir.get()}/OpenCL-Headers",
